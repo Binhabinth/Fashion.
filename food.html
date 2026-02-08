@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOC | PORTFOLIO | PRODUCT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+/* ===== Lightbox (for this page only) ===== */
+.noc-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  backdrop-filter: blur(4px);
+}
+
+.noc-lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.noc-lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 95vw; /* allow large but not overflow */
+  max-height: 95vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+  animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.noc-lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  z-index: 10000;
+}
+
+.noc-lightbox-close:hover {
+  transform: scale(1.2);
+}
+</style>
+
+
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar" style="padding-bottom: 30px;">
+  <div class="logo">RΞ</div>
+
+  <!-- Desktop Nav -->
+  <nav class="desktop">
+    <ul style="display: flex; flex-direction: row; gap: 20px;">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="client.html">Our clients</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="#">Our approach</a></li>
+    </ul>
+  </nav>
+</div>
+
+
+<section class="noc-portfolio-section">
+  <div class="noc-portfolio-header">
+    <h2>OUR CREATIVE PORTFOLIO</h2>
+    <p>Explore our films, events, and product photography projects with interactive previews.</p>
+  </div>
+
+
+  <!-- Gallery -->
+  <div class="noc-gallery-grid">
+
+
+    <!-- <div class="noc-gallery-item noc-show" data-category="jewelry film">
+      <video autoplay muted loop playsinline class="noc-video">
+        <source src="assets/get (1).mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      
+    </div> -->
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/MWA070703.jpg" alt="">
+    </div>
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/MWA07029.jpg" alt="">
+    </div>
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/MWA07195.jpg" alt="">
+    </div>
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/MWA07460 (1).jpg" alt="">
+    </div>
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/MWA07497.jpg" alt="">
+    </div>
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/Crushin on this crunch samosaparty (1).jpg" alt="">
+    </div>
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/Crushin on this crunch samosaparty (2).jpg" alt="">
+    </div>
+    <div class="noc-gallery-item noc-show" data-category="product">
+      <img src="assets/Crushin on this crunch samosaparty.jpg" alt="">
+    </div>
+    
+
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-left">
+      <div class="logo">RE</div>
+      <div class="copyright">© All rights reserved</div>
+    </div>
+
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="client.html">Our clients</a></li>
+    </ul>
+
+    <div class="footer-contact">
+      <div class="socials">
+        <a href="#"><i data-lucide="instagram"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+        <a href="mailto:REBLS@gmail.com"><i data-lucide="mail"></i></a>
+      </div>
+      <div class="email-phone">
+        <span>REBLS@gmail.com</span>
+        <span>+12(34) 567 890</span>
+      </div>
+    </div>
+
+    <!-- <div class="footer-location">
+      <span>40° 43' 50.1960" N</span>
+      <span>MARKETING AGENCY</span>
+      <span>73° 56' 6.8712" W</span>
+      <span>NYC</span>
+    </div> -->
+
+    <div class="back-to-top">
+      <a href="#">↑<span>On top</span></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Privacy policy</a>
+    <span>Created by Matvi Sakun</span>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+<!-- Lightbox structure -->
+<div class="noc-lightbox" id="nocLightbox">
+  <span class="noc-lightbox-close" id="nocLightboxClose">&times;</span>
+  <img src="" alt="Preview" id="nocLightboxImg">
+</div>
+
+<script>
+// ===== Lightbox Script (only for this page) =====
+document.querySelectorAll('.noc-gallery-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    const lightbox = document.getElementById('nocLightbox');
+    const lightboxImg = document.getElementById('nocLightboxImg');
+    lightboxImg.src = img.src;
+    lightbox.classList.add('active');
+  });
+});
+
+document.getElementById('nocLightboxClose').addEventListener('click', () => {
+  document.getElementById('nocLightbox').classList.remove('active');
+});
+
+document.getElementById('nocLightbox').addEventListener('click', e => {
+  if (e.target.id === 'nocLightbox') {
+    e.currentTarget.classList.remove('active');
+  }
+});
+</script>
+
+
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+
+
+<script></script>
+
+<script src="script.js"></script>
+
+
+
+<script>
+  const nocFilterButtons = document.querySelectorAll('.noc-filter-btn');
+const nocGalleryItems = document.querySelectorAll('.noc-gallery-item');
+
+nocFilterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelector('.noc-filter-btn.noc-active').classList.remove('noc-active');
+    btn.classList.add('noc-active');
+
+    const filter = btn.dataset.filter;
+
+    nocGalleryItems.forEach(item => {
+      if(filter === 'all' || item.dataset.category === filter){
+        item.classList.remove('noc-hide');
+      } else {
+        item.classList.add('noc-hide');
+      }
+    });
+  });
+});
+
+</script>
+
+
+
+
+<script>
+// ===== Bottom-to-top scroll animation (only for this page) =====
+const nocItems = document.querySelectorAll('.noc-gallery-item');
+
+const nocObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('noc-visible');
+    } else {
+      entry.target.classList.remove('noc-visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+nocItems.forEach(item => nocObserver.observe(item));
+</script>
+
+
+
+
+
+
+</body>
+</html>

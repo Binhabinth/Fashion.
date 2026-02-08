@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Clients</title>
+<link href="https://fonts.googleapis.com/css2?family=Anta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+
+.noc-client-section {
+  padding:120px 5vw 10px 5vw;
+}
+
+.noc-client-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.noc-client-header h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 0.9;
+  opacity: 0;
+  animation: fadeSlideDown 1s ease forwards;
+  animation-delay: 1s;
+}
+
+.noc-client-header p {
+  max-width: 850px;
+  margin: 0 auto;
+ line-height: 1.70;
+  word-spacing: 8px;
+  text-align: justify;
+  color: #bfbfbf;
+  opacity: 0;
+  animation: fadeSlideDown 1s ease forwards;
+  animation-delay: 1.5s;
+}
+
+.noc-client-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(250px, 1fr));
+  gap: 25px;
+  justify-items: stretch;
+}
+
+.noc-client-card {
+  background: #2b2b2b;
+  /* border-radius: 12px; */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 250px;
+  transform: translateY(50px);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.left-to-right {
+  transform: translateX(-50px);
+}
+
+.right-to-left {
+  transform: translateX(50px);
+}
+
+.show {
+  transform: translateX(0) translateY(0);
+  opacity: 1;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.noc-client-logo {
+  max-width: 140px;
+  max-height: 120px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: filter 0.4s ease, transform 0.4s ease;
+  margin: 20px 0 10px 0;
+}
+
+.noc-client-card:hover .noc-client-logo {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.noc-client-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e1e;
+  padding: 8px 14px;
+  /* border-radius: 6px; */
+  transform: translateY(10px);
+  transition: transform 0.4s ease;
+  width: 100%;
+}
+
+.noc-client-card:hover .noc-client-footer {
+  transform: translateY(0);
+}
+
+.noc-client-name {
+  font-weight: 600;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.noc-client-tag {
+  font-size: 0.9rem;
+  color: #a0a0a0;
+}
+
+@media (max-width: 500px) {
+  .noc-client-footer {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar" style="padding-bottom: 30px;">
+  <div class="logo">RΞ</div>
+
+  <!-- Desktop Nav -->
+  <nav class="desktop">
+    <ul style="display: flex; flex-direction: row; gap: 20px;">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="client.html">Our clients</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="portfolio.html" >Portfolio</a></li>
+      <li><a href="client.html" class="active">Our approach</a></li>
+    </ul>
+  </nav>
+</div>
+
+<section class="noc-client-section">
+  <div class="noc-client-header">
+    <h2>Our Clients</h2>
+    <p>We’re proud to collaborate with forward-thinking brands, startups, and enterprises that trust us to deliver creativity, innovation, and impact across every project.</p>
+  </div>
+
+  <div class="noc-client-grid">
+    <div class="noc-client-card left-to-right">
+      <img src="https://www.freepnglogos.com/uploads/apple-logo-png/apple-logo-transparent-background-1.png" alt="Apple Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Apple</span>
+        <span class="noc-client-tag">Technology</span>
+      </div>
+    </div>
+
+    <div class="noc-client-card left-to-right">
+      <img src="https://www.freepnglogos.com/uploads/google-logo-png/google-logo-transparent-background-1.png" alt="Google Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Google</span>
+        <span class="noc-client-tag">Tech Giant</span>
+      </div>
+    </div>
+
+    <div class="noc-client-card right-to-left">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Spotify</span>
+        <span class="noc-client-tag">Music Streaming</span>
+      </div>
+    </div>
+
+    <div class="noc-client-card right-to-left">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg" alt="Tesla Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Tesla</span>
+        <span class="noc-client-tag">Automotive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="noc-client-grid">
+    <div class="noc-client-card left-to-right">
+      <img src="https://www.freepnglogos.com/uploads/apple-logo-png/apple-logo-transparent-background-1.png" alt="Apple Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Apple</span>
+        <span class="noc-client-tag">Technology</span>
+      </div>
+    </div>
+
+    <div class="noc-client-card left-to-right">
+      <img src="https://www.freepnglogos.com/uploads/google-logo-png/google-logo-transparent-background-1.png" alt="Google Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Google</span>
+        <span class="noc-client-tag">Tech Giant</span>
+      </div>
+    </div>
+
+    <div class="noc-client-card right-to-left">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Spotify</span>
+        <span class="noc-client-tag">Music Streaming</span>
+      </div>
+    </div>
+
+    <div class="noc-client-card right-to-left">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg" alt="Tesla Logo" class="noc-client-logo">
+      <div class="noc-client-footer">
+        <span class="noc-client-name">Tesla</span>
+        <span class="noc-client-tag">Automotive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-left">
+      <div class="logo">RE</div>
+      <div class="copyright">© All rights reserved</div>
+    </div>
+
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="client.html">Our clients</a></li>
+    </ul>
+
+    <div class="footer-contact">
+      <div class="socials">
+        <a href="https://www.instagram.com/noc.media?igsh=MWFvM3l1dnU5NTN2MA=="><i data-lucide="instagram"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+        <a href="mailto:REBLS@gmail.com"><i data-lucide="mail"></i></a>
+       
+      </div>
+      <div class="email-phone">
+        <span>info@gmail.com</span>
+        <span>+91 81299 41927</span>
+      </div>
+    </div>
+
+    <!-- <div class="footer-location">
+      <span>40° 43' 50.1960" N</span>
+      <span>MARKETING AGENCY</span>
+      <span>73° 56' 6.8712" W</span>
+      <span>NYC</span>
+    </div> -->
+
+    <div class="back-to-top">
+      <a href="#">↑<span>On top</span></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Privacy policy</a>
+    <span>Created by Matvi Sakun</span>
+  </div>
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.noc-client-card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.2 });
+
+cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

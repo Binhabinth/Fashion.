@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - Premium Layout</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+  
+
+  a { text-decoration:none; color:inherit; }
+
+  /* ---------------- HERO ---------------- */
+  .noc-hero {
+  position: relative;
+  text-align: center;
+  /* padding: 160px 5vw 180px 5vw; */
+  padding: 160px 5vw 10px 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* background: 
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.75)),
+    url('assets/Timeless\ treasures\,\ crafted\ for\ you\ lyrolla\ \(1\).jpg')
+    no-repeat center center / cover; */
+  /* background-attachment: fixed; */
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Subtle moving overlay animation */
+.noc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 70%); */
+  animation: moveLight 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes moveLight {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+/* Heading */
+.noc-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  /* text-shadow: 0 0 25px rgba(229, 9, 20, 0.6); */
+  opacity: 0;
+  transform: translateY(30px);
+  opacity: 0;
+      white-space: nowrap;
+      animation: fadeSlideDown 1s ease forwards;
+      animation-delay: 1s;
+}
+
+/* Paragraph */
+.noc-hero p {
+  color: #ccc;
+  max-width: 700px;
+  font-size: 1.15rem;
+  word-spacing: 8px;
+  margin: 0 auto;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(30px);
+  opacity: 0;
+      animation: fadeSlideDown 1s ease forwards;
+      animation-delay: 1.5s;
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .noc-hero {
+    padding: 120px 5vw 140px 5vw;
+    background-attachment: scroll;
+  }
+  .noc-hero h1 {
+    font-size: 2.2rem;
+  }
+  .noc-hero p {
+    font-size: 1rem;
+  }
+}
+
+
+  /* ---------------- SERVICES ---------------- */
+  .noc-services-section {
+    position:relative;
+
+    padding:100px 5vw 150px 5vw;
+    display:grid;
+    grid-template-columns: repeat(3, minmax(280px, 1fr));
+    gap:40px;
+    z-index:1;
+  }
+
+  /* Outline BG Text */
+  .noc-services-section::before {
+    content:"SERVICES";
+    position:absolute;
+    font-size:12rem;
+    font-weight:900;
+    color:transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.036);
+    bottom:5%;
+    left:50%;
+    transform:translateX(-50%);
+    pointer-events:none;
+    z-index:0;
+    white-space:nowrap;
+  }
+
+  /* Card */
+  .noc-service-card {
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    background: linear-gradient(135deg, #2c2c2c, #1f1f1f);
+    padding:50px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
+    transform:translateY(40px);
+    opacity:0;
+    transition: all 0.6s ease;
+    z-index:1;
+    min-height:380px;
+  }
+  .noc-service-card.visible {
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .noc-service-icon {
+    width:70px;
+    height:70px;
+    background:#e50914;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+  }
+  .noc-service-icon i {
+    color:#fff;
+    font-size:32px;
+  }
+
+  .noc-service-card h3 {
+    font-size:1.5rem;
+    font-weight:700;
+    margin-bottom:12px;
+    color:#f5f5f5;
+  }
+
+  .noc-service-card p {
+    color:#ccc;
+    font-size:1rem;
+    margin-bottom:15px;
+  }
+
+  /* Bullet List */
+  .noc-service-card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0;
+  }
+  .noc-service-card ul li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+    color: #bfbfbf;
+    font-size: 0.95rem;
+  }
+  .noc-service-card ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #e50914;
+    font-weight: bold;
+  }
+
+  /* Hover effect */
+  .noc-service-card:hover {
+    transform:translateY(-8px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.6);
+  }
+
+  @media(max-width:768px){
+    .noc-hero h1{ font-size:2.4rem; }
+    .noc-services-section { grid-template-columns: 1fr; }
+    .noc-service-card { padding:35px 25px; min-height:320px; }
+    .noc-service-icon { width:60px; height:60px; }
+  }
+
+  
+
+  /* ---------------- NOC SERVICE CTA SECTION ---------------- */
+.noc-service-cta {
+  position: relative;
+  text-align: center;
+  padding: 160px 5vw;
+  color: #fff;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+    url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80')
+    no-repeat center center / cover;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.noc-service-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 70%);
+  animation: moveLight 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.noc-service-cta-content {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.noc-service-cta h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: #fff;
+  /* text-shadow: 0 0 20px rgba(229, 9, 20, 0.4); */
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.noc-service-cta p {
+  color: #ccc;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeUp 1.3s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.noc-service-btn {
+  display: inline-block;
+  background: #e50914;
+  color: #fff;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: 0.3s ease;
+  animation: fadeUp 1.4s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.noc-service-btn:hover {
+  background: #fff;
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .noc-service-cta {
+    padding: 120px 5vw;
+    background-attachment: scroll;
+  }
+  .noc-service-cta h2 {
+    font-size: 2.2rem;
+  }
+  .noc-service-cta p {
+    font-size: 1rem;
+  }
+}
+
+/* NOC SERVICE CTA - initial state */
+.noc-service-cta h2,
+.noc-service-cta p,
+.noc-service-btn {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+/* NOC SERVICE CTA - when visible */
+.noc-service-cta.visible h2,
+.noc-service-cta.visible p,
+.noc-service-cta.visible .noc-service-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional: stagger animation delays */
+.noc-service-cta.visible h2 { transition-delay: 0.1s; }
+.noc-service-cta.visible p { transition-delay: 0.3s; }
+.noc-service-cta.visible .noc-service-btn { transition-delay: 0.5s; }
+
+
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- navbar -->
+<div class="navbar" style="padding-bottom: 0px;">
+  <div class="logo">RΞ</div>
+
+  <!-- Desktop Nav -->
+  <nav class="desktop">
+    <ul style="display: flex; flex-direction: row; gap: 20px;">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html" class="active">Services</a></li>
+      <li><a href="portfolio.html" >Portfolio</a></li>
+      <li><a href="client.html">Our clients</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html" class="active">Services</a></li>
+      <li><a href="portfolio.html" >Portfolio</a></li>
+      <li><a href="client.html">Our approach</a></li>
+    </ul>
+  </nav>
+</div>
+
+
+
+
+
+<!-- HERO -->
+<section class="noc-hero">
+  <h1>Services That Impress</h1>
+  <p>We deliver impactful solutions with creativity, strategy, and professionalism to elevate your brand.</p>
+</section>
+
+<!-- SERVICES -->
+<section class="noc-services-section">
+
+  <div class="noc-service-card">
+    <div class="noc-service-icon"><i data-lucide="award"></i></div>
+    <h3>Creative & Content Production</h3>
+    <p>High-quality visuals and content that strengthen brand identity and engage audiences meaningfully.</p>
+    <ul>
+      <li>Videography : TV Commercials, Corporate Films, Product Videos, Event Coverage, Social Media Reels, Animation & Explainer Videos</li>
+      <li>UGC (User Generated Content) Creation : Authentic, influencer-style content that resonates with audiences and drives engagement.</li>
+      <li>Graphic Design & Branding : Logo Design, Brand Identity Systems, Packaging, Brochures, Flyers, Business Stationery</li>
+    </ul>
+  </div>
+
+  <div class="noc-service-card">
+    <div class="noc-service-icon"><i data-lucide="bar-chart-2"></i></div>
+    <h3>Digital Marketing Services</h3>
+    <p>From clicks to conversions, we deliver measurable growth.</p>
+    <ul>
+      <li>Social Media Management (Instagram, Facebook, LinkedIn, etc.)</li>
+      <li>Content Creation for Digital Platforms</li>
+      <li>Paid Advertising (Meta, Google, YouTube)</li>
+      <li>SEO (Search Engine Optimization)</li>
+      <li>Email Marketing Campaigns</li>
+      <li>Influencer Marketing Campaigns</li>
+      <li>Online Reputation Management</li>
+    </ul>
+  </div>
+
+  <div class="noc-service-card">
+    <div class="noc-service-icon"><i data-lucide="shopping-cart"></i></div>
+    <h3>Media Buying & Advertising</h3>
+    <p>We place your brand in the spotlight, across the right platforms.</p>
+    <ul>
+      <li>TV Ad Space Buying</li>
+      <li>Radio Advertising</li>
+      <li>Newspaper & Magazine Ad Placements</li>
+      <li>Outdoor Advertising (Billboards, Transit Ads, etc.)</li>
+      <li>Cinema Advertising</li>
+    </ul>
+  </div>
+
+  <div class="noc-service-card">
+    <div class="noc-service-icon"><i data-lucide="users"></i></div>
+    <h3>PR & Communication</h3>
+    <p>Building trust, shaping perception, and creating media buzz.</p>
+    <ul>
+      <li>Press Releases & Media Coverage</li>
+      <li>Brand Launch Events</li>
+      <li>Celebrity Endorsements</li>
+      <li>Crisis Communication</li>
+    </ul>
+  </div>
+
+  <div class="noc-service-card">
+    <div class="noc-service-icon"><i data-lucide="code"></i></div>
+    <h3>Web & App Development</h3>
+    <p>Digital platforms that engage, convert, and perform.</p>
+    <ul>
+      <li>Website Design & Development</li>
+      <li>E-Commerce Solutions</li>
+      <li>Mobile App Development</li>
+      <li>Landing Pages for Campaigns</li>
+    </ul>
+  </div>
+
+</section>
+
+
+<!-- NOC SERVICE CTA SECTION -->
+<section class="noc-service-cta">
+  <div class="noc-service-cta-content">
+    <h2>Let’s Work Together</h2>
+    <p>Ready to elevate your brand? Partner with us to create strategies that make an impact and visuals that inspire.</p>
+    <a href="contact.html" class="noc-service-btn">Start a Project</a>
+  </div>
+</section>
+
+
+
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-left">
+      <div class="logo">RE</div>
+      <div class="copyright">© All rights reserved</div>
+    </div>
+
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="client.html">Our clients</a></li>
+    </ul>
+
+    <div class="footer-contact">
+      <div class="socials">
+        <a href="https://www.instagram.com/noc.media?igsh=MWFvM3l1dnU5NTN2MA=="><i data-lucide="instagram"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+        <a href="mailto:REBLS@gmail.com"><i data-lucide="mail"></i></a>
+       
+      </div>
+      <div class="email-phone">
+        <span>info@gmail.com</span>
+        <span>+91 81299 41927</span>
+      </div>
+    </div>
+
+    <!-- <div class="footer-location">
+      <span>40° 43' 50.1960" N</span>
+      <span>MARKETING AGENCY</span>
+      <span>73° 56' 6.8712" W</span>
+      <span>NYC</span>
+    </div> -->
+
+    <div class="back-to-top">
+      <a href="#">↑<span>On top</span></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Privacy policy</a>
+    <span>Created by Matvi Sakun</span>
+  </div>
+</footer>
+
+
+
+
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+
+  // Scroll reveal animation
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.2 });
+
+  document.querySelectorAll('.noc-service-card, .noc-hero').forEach(el=>{
+    observer.observe(el);
+  });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
